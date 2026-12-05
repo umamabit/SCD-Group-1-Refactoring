@@ -1,32 +1,61 @@
-# Gilded Rose kata for Python 3
 
-This is a copy of https://github.com/emilybache/GildedRose-Refactoring-Kata
-except that it's just the Python one, and I changed it to be used with Python 3.
 
-I've added some instructions for using this repo and pasted some of the README
-from that original repo.
+# SCD-Group-1-Refactoring
 
-## Pre-requisites:
+## Project Description
+Group 1 refactoring assignment for Software Construction and Development (SWEN-3113).
 
-- Install `uv` if you don't have it.
+We refactor the legacy Gilded Rose code in Python to improve its internal design
+while preserving its external behaviour. No behaviour is changed, only the code
+structure is cleaned up.
 
-## How to run:
+Original code: https://github.com/LuRsT/gilded_rose_kata
+Forked from: LuRsT/gilded_rose_kata
 
-- `make` to run unit tests
-- `make gold` to run golden test
+Repository: https://github.com/umamabit/SCD-Group-1-Refactoring
 
-Alternatively, read the Makefile and run the commands inside.
+## What the code does
+Gilded Rose is a shop. Every day, `update_quality()` updates each item:
 
-## How to kata this kata:
+- Normal item: quality -1 per day, -2 per day after the sell-by date.
+- Aged Brie: quality +1 per day, +2 per day after the sell-by date.
+- Backstage passes: quality +1, +2 when sell_in is 10 or less,
+  +3 when sell_in is 5 or less, and 0 after the concert.
+- Sulfuras: quality never changes, sell_in never changes. Quality is 80.
+- Quality is never below 0 and never above 50, except Sulfuras (80).
 
-This Kata was originally created by Terry Hughes (http://twitter.com/#!/TerryHughes). It is already on GitHub [here](https://github.com/NotMyself/GildedRose). See also [Bobby Johnson's description of the kata](http://iamnotmyself.com/2011/02/13/refactor-this-the-gilded-rose-kata/).
+## How to run
+Prerequisite: install `uv` and Python 3.
 
-## How to use this Kata
+Run unit tests:
 
-The simplest way is to just clone the code and start hacking away improving the design. You'll want to look at the ["Gilded Rose Requirements"](https://github.com/lurst/gilded_rose_python/blob/master/GildedRoseRequirements.txt) which explains what the code is for. I strongly advise you that you'll also need some tests if you want to make sure you don't break the code while you refactor.
+```
+make
+```
 
-You could write some unit tests yourself, using the requirements to identify suitable test cases. I've provided a failing unit test in a popular test framework as a starting point for most languages.
+Run the golden test:
 
-Alternatively, use the "Text-Based" tests provided in this repository. (Read more about that in the next section)
+```
+make gold
+```
 
-Whichever testing approach you choose, the idea of the exercise is to do some deliberate practice, and improve your skills at designing test cases and refactoring. The idea is not to re-write the code from scratch, but rather to practice designing tests, taking small steps, running the tests often, and incrementally improving the design.
+## Branches
+- `master` - protected, main branch. Only Pull Requests can merge into it.
+- `develop` - main working branch. All feature branches merge here first.
+- `refactor/*` - one feature branch for each refactoring.
+
+## Group Members
+| No. | Name | Roll No. | GitHub Username | Role |
+| --- | --- | --- | --- | --- |
+| 1 | [Umamatariq] | [SWEN241102062] | Umamabit | Project Lead |
+| 2 | [SherazAhmed] | [SWEN241102036] | [sheraz8091] | Analyst |
+| 3 | [AnzaAmjad] | [SWEN241102044] | [anzaamjad] | UML Designer |
+| 4 | [AbdulRehman] | [SWEN241102054] | [MANII-54] | Testing Lead |
+| 5 | [AqsaAsif] | [SWEN241102026] | [aqsaasif] | Refactoring Dev 1 |
+| 6 | [FatimaAkbar] | [SWEN241102057] | [fatim-akbar] | Refactoring Dev 2 |
+| 7 | [Huzaifa] | [SWEN241102027] | [Zaify605] | SCM & Release Manager |
+| 8 | [AbuHuraira] | [SWEN241102035] | [justhuraira] | Report Lead |
+
+## Changelog
+### v1.0.0 - [5 DEC]
+- Initial release after refactoring. See GitHub Release for details.
