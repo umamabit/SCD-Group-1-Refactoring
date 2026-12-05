@@ -197,3 +197,50 @@ def test_all_item_types_update_together_in_one_day():
     # Sulfuras: nothing changes.
     assert items[3].quality == 80
     assert items[3].sell_in == 10
+
+
+# ---------------- Extra boundary cases ----------------
+def test_aged_brie_sell_in_decreases_by_1():
+    # Aged Brie also loses one day of sell_in each day.
+    item = update_one("Aged Brie", 10, 20)
+    assert item.sell_in == 9
+
+
+def test_aged_brie_quality_increases_from_0():
+    # Aged Brie starts at quality 0, so it can still go up.
+    item = update_one("Aged Brie", 10, 0)
+    assert item.quality == 1
+
+
+def test_backstage_sell_in_decreases_by_1_after_concert():
+    # Even after the concert, sell_in keeps going down by 1.
+    item = update_one("Backstage passes to a TAFKAL80ETC concert", 0, 20)
+    assert item.sell_in == -1
+    assert item.quality == 0
+
+
+def test_normal_item_over_two_days_crossing_sell_by():
+    # Sell_in 1, quality 20: day 1 drops by 1 (19), day 2 drops by 2 (17).
+    item = Item("Normal Item", 1, 20)
+    shop = GildedRose([item])
+    shop.update_quality()
+    shop.update_quality()
+    assert item.sell_in == -1
+    assert item.quality == 17
+
+
+def test_aged_brie_over_two_days_crossing_sell_by():
+    # Sell_in 1, quality 20: day 1 rises by 1 (21), day 2 rises by 2 (23).
+    item = Item("Aged Brie", 1, 20)
+    shop = GildedRose([item])
+    shop.update_quality()
+    shop.update_quality()
+    assert item.sell_in == -1
+    assert item.quality == 23
+
+
+def test_sulfuras_never_changes_with_negative_sell_in():
+    # Even long past its sell_in, Sulfuras does not change at all.
+    item = update_one("Sulfuras, Hand of Ragnaros", -5, 80)
+    assert item.quality == 80
+    assert item.sell_in == -5
