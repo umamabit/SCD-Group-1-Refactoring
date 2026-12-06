@@ -1,20 +1,15 @@
-# Gilded Rose - Member 5, Aqsa Asif (Refactoring Dev 1)
-# Issue #4 - Refactoring 1 and 2
+# STEP 3 ONLY - Member 6, Fatima Akbar - Refactoring 3 (guard clauses)
+# This is Aqsa's code (Refactoring 1 and 2) with only one change:
+# the dispatch in update_quality() now uses guard clauses.
+# Sulfuras and each special item return early, so there is no
+# nested if / elif chain and no empty "pass" branch any more.
+# Commit this first as:
+#   refactor: use guard clauses in update_quality
+# Then commit gilded_rose.py as:
+#   refactor: replace conditional with polymorphism
 #
-# Refactoring 1: Replace Magic Number with Symbolic Constant.
-#   The numbers 50, 0, 11 and 6 now have names, so a reader knows
-#   what each number means without guessing.
-# Refactoring 2: Extract Method.
-#   Aged Brie and Backstage passes are taken out of the long
-#   update_quality() method into their own small methods.
-#   Normal items get their own small method too, so update_quality()
-#   only decides WHICH method to call.
-#
-# Nothing about the behaviour changed. Only the structure changed.
-# The 24 characterization tests in test_characterization.py must
-# still pass after this change.
-#
-# How to run the tests:
+# The 30 characterization tests must pass on this file too.
+# To test it, copy it over gilded_rose.py and run:
 #   python -m pytest test_characterization.py -v
 
 # The highest quality any item can have, except Sulfuras.
@@ -50,17 +45,23 @@ class GildedRose:
         self.items = items
 
     def update_quality(self):
-        # One line per item type. No rules live here any more.
         for item in self.items:
-            if item.name == AGED_BRIE:
-                self.update_aged_brie(item)
-            elif item.name == BACKSTAGE_PASSES:
-                self.update_backstage_pass(item)
-            elif item.name == SULFURAS:
-                # Sulfuras never changes, so do nothing.
-                pass
-            else:
-                self.update_normal_item(item)
+            self.update_one(item)
+
+    def update_one(self, item):
+        # Guard clause: Sulfuras never changes, so stop here.
+        if item.name == SULFURAS:
+            return
+        # Guard clause: Aged Brie has its own rule, so stop here.
+        if item.name == AGED_BRIE:
+            self.update_aged_brie(item)
+            return
+        # Guard clause: Backstage passes have their own rule.
+        if item.name == BACKSTAGE_PASSES:
+            self.update_backstage_pass(item)
+            return
+        # Anything else is a normal item.
+        self.update_normal_item(item)
 
     def increase_quality(self, item):
         # Quality goes up by 1, but never above 50.
